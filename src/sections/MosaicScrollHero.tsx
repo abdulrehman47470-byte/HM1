@@ -4,10 +4,18 @@
  * hero (see src/sections/HeroSection.tsx) — a tall scroll container with a
  * sticky canvas that steps through preloaded frames as the user scrolls,
  * lerp-smoothed for a cinematic feel, with a subtle mouse-driven 3D tilt.
- * Frames: public/frames/mosaic/ezgif-frame-001.jpg … 040.jpg (40 frames) —
- * scattered tiles drifting together into the finished mosaic mark as you scroll.
+ * Frames: public/frames/mosaic/ezgif-frame-001.jpg … 040.jpg (40 frames,
+ * 960x540, ~1.8MB total) — scattered tiles drifting together into the
+ * finished mosaic mark as you scroll.
+ *
+ * Perf: nothing here blocks first paint. The hero text, blobs and canvas
+ * all render immediately; frame 1 is fetched with high priority so the
+ * canvas has something to draw within a frame or two, and the remaining
+ * frames stream in in the background — there is no full-screen loading
+ * gate. The scroll-scrubber degrades gracefully to whatever frame is
+ * already loaded (see the `complete` check in the render loop below).
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import gsap from 'gsap';
@@ -33,22 +41,19 @@ export default function MosaicScrollHero() {
   const targetFrameRef = useRef(0);
   const rafIdRef = useRef(0);
 
-  const [loadProgress, setLoadProgress] = useState(0);
-  const [isReady, setIsReady] = useState(false);
-
-  // 1. Preload all frames
+  // 1. Kick off loading every frame in the background — nothing waits on this.
+  // Frame 1 gets loading="eager"/fetchPriority="high" so it lands first.
   useEffect(() => {
-    let done = 0;
     for (let i = 0; i < TOTAL_FRAMES; i++) {
       const img = new Image();
+      if (i === 0) {
+        img.fetchPriority = 'high';
+        img.loading = 'eager';
+      } else {
+        img.fetchPriority = 'low';
+      }
+      img.decoding = 'async';
       img.src = frameSrc(i);
-      const onDone = () => {
-        done++;
-        setLoadProgress(Math.round((done / TOTAL_FRAMES) * 100));
-        if (done === TOTAL_FRAMES) setIsReady(true);
-      };
-      img.onload = onDone;
-      img.onerror = onDone;
       imagesRef.current[i] = img;
     }
   }, []);
@@ -111,9 +116,11 @@ export default function MosaicScrollHero() {
     };
   }, []);
 
-  // 3. Scroll-driven frame sequencing
+  // 3. Scroll-driven frame sequencing — set up immediately; the render loop
+  // above only draws a frame once it has actually finished loading, so this
+  // never has to wait on the preload.
   useEffect(() => {
-    if (!isReady || !containerRef.current) return;
+    if (!containerRef.current) return;
 
     const vh = window.innerHeight;
     const scrollPerFrame = Math.max(16, vh * 0.03);
@@ -130,7 +137,7 @@ export default function MosaicScrollHero() {
     });
 
     return () => st.kill();
-  }, [isReady]);
+  }, []);
 
   // 4. Subtle 3D tilt on mouse move
   useEffect(() => {
@@ -195,22 +202,6 @@ export default function MosaicScrollHero() {
             ].join(', '),
           }}
         />
-
-        {/* Loading screen */}
-        {!isReady && (
-          <div className="absolute inset-0 z-50 bg-mosaic-cream flex flex-col items-center justify-center gap-5">
-            <div className="text-mosaic-purple/50 font-display font-bold uppercase tracking-[0.5em] text-[9px]">
-              Assembling the Mosaic
-            </div>
-            <div className="w-40 h-px bg-mosaic-purple/10 relative overflow-hidden">
-              <div
-                className="absolute inset-y-0 left-0 bg-mosaic-orange transition-all duration-200"
-                style={{ width: `${loadProgress}%` }}
-              />
-            </div>
-            <div className="text-mosaic-purple/30 font-mono text-[9px]">{loadProgress} / 100</div>
-          </div>
-        )}
 
         {/* Hero content — left-aligned so the frame-sequence animation stays fully
             visible on the centre/right, same placement logic as the original hero. */}
