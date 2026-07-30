@@ -58,61 +58,96 @@ export default function MosaicScrollHero() {
     }
   }, []);
 
-  // 2. Canvas render loop
+  // 2. Canvas render loop — only runs while the hero is actually on screen
+  // and the tab is visible. A frame-sequence animation has no business
+  // burning a 60fps RAF loop while the visitor is reading the FAQ page or
+  // has the tab backgrounded — that's what was dragging the rest of the
+  // site down. DPR is capped at 2 (a 3x canvas buys nothing visible here
+  // and triples fill cost), and image smoothing is 'medium' instead of
+  // 'high', which is meaningfully cheaper per redraw during fast scroll.
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const container = containerRef.current;
+    if (!canvas || !container) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
     ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
+    ctx.imageSmoothingQuality = 'medium';
 
     const resize = () => {
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const parent = canvas.parentElement!;
       canvas.width = Math.floor(parent.clientWidth * dpr);
       canvas.height = Math.floor(parent.clientHeight * dpr);
       canvas.style.width = `${parent.clientWidth}px`;
       canvas.style.height = `${parent.clientHeight}px`;
       ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
+      ctx.imageSmoothingQuality = 'medium';
+      lastIdx = -1; // force a redraw at the new size
+    };
+
+    const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+    let lastIdx = -1;
+    let running = false;
+
+    const draw = () => {
+      // Snappier tracking (0.15 vs the original 0.1) so the visual doesn't
+      // feel like it's dragging a beat behind the scroll position.
+      currentFrameRef.current = lerp(currentFrameRef.current, targetFrameRef.current, 0.15);
+      const idx = Math.round(currentFrameRef.current);
+      if (idx === lastIdx) return;
+
+      const img = imagesRef.current[Math.min(idx, TOTAL_FRAMES - 1)];
+      const pw = canvas.width;
+      const ph = canvas.height;
+
+      if (img?.complete && img.naturalWidth > 0) {
+        const scale = Math.max(pw / img.naturalWidth, ph / img.naturalHeight);
+        const sw = img.naturalWidth * scale;
+        const sh = img.naturalHeight * scale;
+        ctx.clearRect(0, 0, pw, ph);
+        ctx.drawImage(img, (pw - sw) / 2, (ph - sh) / 2, sw, sh);
+        lastIdx = idx;
+      }
+    };
+
+    const tick = () => {
+      draw();
+      rafIdRef.current = requestAnimationFrame(tick);
+    };
+
+    const start = () => {
+      if (running) return;
+      running = true;
+      rafIdRef.current = requestAnimationFrame(tick);
+    };
+    const stop = () => {
+      if (!running) return;
+      running = false;
+      cancelAnimationFrame(rafIdRef.current);
     };
 
     resize();
     const ro = new ResizeObserver(resize);
     if (canvas.parentElement) ro.observe(canvas.parentElement);
 
-    const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-    let lastIdx = -1;
+    const io = new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop()), {
+      rootMargin: '200px 0px',
+    });
+    io.observe(container);
 
-    const tick = () => {
-      currentFrameRef.current = lerp(currentFrameRef.current, targetFrameRef.current, 0.1);
-      const idx = Math.round(currentFrameRef.current);
-
-      if (idx !== lastIdx) {
-        const img = imagesRef.current[Math.min(idx, TOTAL_FRAMES - 1)];
-        const pw = canvas.width;
-        const ph = canvas.height;
-
-        if (img?.complete && img.naturalWidth > 0) {
-          const scale = Math.max(pw / img.naturalWidth, ph / img.naturalHeight);
-          const sw = img.naturalWidth * scale;
-          const sh = img.naturalHeight * scale;
-          ctx.clearRect(0, 0, pw, ph);
-          ctx.drawImage(img, (pw - sw) / 2, (ph - sh) / 2, sw, sh);
-          lastIdx = idx;
-        }
-      }
-
-      rafIdRef.current = requestAnimationFrame(tick);
+    const onVisibilityChange = () => {
+      if (document.hidden) stop();
+      else if (container.getBoundingClientRect().bottom > 0) start();
     };
-
-    rafIdRef.current = requestAnimationFrame(tick);
+    document.addEventListener('visibilitychange', onVisibilityChange);
 
     return () => {
-      cancelAnimationFrame(rafIdRef.current);
+      stop();
       ro.disconnect();
+      io.disconnect();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
     };
   }, []);
 
@@ -139,17 +174,32 @@ export default function MosaicScrollHero() {
     return () => st.kill();
   }, []);
 
-  // 4. Subtle 3D tilt on mouse move
+  // 4. Subtle 3D tilt on mouse move — rAF-throttled. Raw mousemove events can
+  // fire hundreds of times a second; spawning a new GSAP tween on every one
+  // of them (the original approach) is a classic source of input jank. This
+  // now only ever queues at most one tween update per animation frame.
   useEffect(() => {
     const sticky = stickyRef.current;
     const canvas = canvasRef.current;
     if (!sticky || !canvas) return;
 
+    let queued = false;
+    let nx = 0;
+    let ny = 0;
+
+    const applyTilt = () => {
+      queued = false;
+      gsap.to(canvas, { rotateY: nx * 1.5, rotateX: -ny * 1.5, duration: 1.4, ease: 'power2.out' });
+    };
+
     const onMove = (e: MouseEvent) => {
       const r = sticky.getBoundingClientRect();
-      const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-      const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
-      gsap.to(canvas, { rotateY: nx * 1.5, rotateX: -ny * 1.5, duration: 1.4, ease: 'power2.out' });
+      nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(applyTilt);
+      }
     };
     const onLeave = () => {
       gsap.to(canvas, { rotateY: 0, rotateX: 0, duration: 1.8, ease: 'power3.out' });
