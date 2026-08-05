@@ -1,0 +1,20 @@
+# The site is currently a static frontend only — the waitlist and contact
+# forms are front-end only (no backend wired up yet, see src/const.ts and
+# src/components/WaitlistForm.tsx). The api/ folder is leftover backend
+# scaffolding (tRPC routers, DB access) that nothing on the live site calls.
+#
+# Vercel auto-detects any top-level /api directory as Serverless Functions
+# and tries to compile each file independently with its own strict
+# Node16/NodeNext module resolution — which breaks on this repo's path
+# aliases (@db, @contracts) and extension-less imports, since those only
+# resolve correctly through this project's own Vite/esbuild bundling.
+#
+# Excluding these from the Vercel deployment avoids that failure. When a
+# real backend + database is wired up, this should be revisited — either
+# by properly adapting api/ for Vercel Functions, or deploying the bundled
+# Node server (see Dockerfile) elsewhere instead.
+api
+db
+contracts
+drizzle.config.ts
+Dockerfile

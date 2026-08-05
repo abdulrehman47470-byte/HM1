@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 32 33% 97%;
+    --foreground: 261 24% 17%;
+    --card: 0 0% 100%;
+    --card-foreground: 261 24% 17%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 261 24% 17%;
+    --primary: 260 33% 34%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 33 41% 92%;
+    --secondary-foreground: 261 24% 17%;
+    --muted: 33 41% 92%;
+    --muted-foreground: 261 12% 40%;
+    --accent: 26 78% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 33 25% 87%;
+    --input: 33 25% 87%;
+    --ring: 260 33% 34%;
+    --radius: 1rem;
+  }
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #FBF7F1;
+    color: #2A2438;
+    overflow-x: hidden;
+  }
+
+  /* Scroll easing is owned by Lenis (see SmoothScroll.tsx) — leaving the
+     native CSS smooth-scroll on top of it causes the two to fight on
+     hash/anchor jumps, so it's intentionally left out here. */
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F3EBDD;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C9B8E3;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E3721E;
+}
+
+/* Typography */
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+/* Ticker animation */
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  animation: ticker-scroll 30s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* Portal brass effect */
+.portal-element {
+  background-image:
+    radial-gradient(ellipse at 40% 40%, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 40%),
+    radial-gradient(ellipse at 55% 55%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.1) 100%),
+    linear-gradient(45deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+  box-shadow:
+    inset 0 0 60px rgba(191, 149, 63, 0.3),
+    0 0 80px rgba(191, 149, 63, 0.2);
+}
+
+/* Service card parallax */
+.parallax-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.parallax-card-bg {
+  will-change: transform;
+}
+
+/* Section transitions */
+.section-fade {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.section-fade.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Button hover effects */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+/* Red accent gradient */
+.red-gradient {
+  background: linear-gradient(135deg, #d91d1d 0%, #b81818 100%);
+}
+
+/* Dark overlay gradient */
+.dark-overlay {
+  background: linear-gradient(180deg, rgba(6,6,6,0.3) 0%, rgba(6,6,6,0.7) 100%);
+}
+
+/* Glass effect */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Hero scroll cue — animated line inside the scroll indicator */
+@keyframes scrollCue {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  20%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translateY(310%); opacity: 0; }
+}
+
+.scroll-cue-line {
+  animation: scrollCue 2.4s ease-in-out infinite;
+}
+
+/* Mosaic brand gradient */
+.mosaic-gradient {
+  background: linear-gradient(135deg, #4E3B78 0%, #6E7F3C 55%, #E3721E 100%);
+}
+
+.mosaic-gradient-text {
+  background: linear-gradient(135deg, #4E3B78 0%, #E3721E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Soft glass card on cream background */
+.mosaic-glass {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(78, 59, 120, 0.1);
+}
+
+/* Ambient blob shapes used behind hero/section content */
+.mosaic-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Initial state for hero text pieces animated in via GSAP on mount */
+.hero-in {
+  opacity: 0;
+}
