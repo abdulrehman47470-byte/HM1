@@ -3,11 +3,8 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { ArrowRight } from 'lucide-react';
 import { MISSION_STATEMENT, MISSION_VALUES } from '@/lib/mission-data';
-import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 export default function Mission() {
-  const valuesRef = useScrollReveal<HTMLElement>({ selector: '.value-card', y: 40, stagger: 0.08 });
-
   return (
     <div className="bg-mosaic-cream min-h-screen">
       <Navbar />
@@ -31,12 +28,12 @@ export default function Mission() {
         </section>
 
         {/* Values Detail */}
-        <section ref={valuesRef} className="w-full px-6 lg:px-12 py-20">
+        <section className="w-full px-6 lg:px-12 py-20">
           <div className="max-w-5xl mx-auto space-y-6">
             {MISSION_VALUES.map((value, i) => (
               <div
                 key={value.title}
-                className={`value-card flex flex-col md:flex-row items-center gap-8 bg-white rounded-3xl p-8 md:p-10 border border-mosaic-purple/5 ${
+                className={`flex flex-col md:flex-row items-center gap-8 bg-white rounded-3xl p-8 md:p-10 border border-mosaic-purple/5 ${
                   i % 2 === 1 ? 'md:flex-row-reverse' : ''
                 }`}
               >

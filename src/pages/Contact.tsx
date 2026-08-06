@@ -24,23 +24,21 @@ export default function Contact() {
     const section = sectionRef.current;
     if (!section) return;
 
-    // Scoped to this component's own tweens/triggers — see About.tsx for why
-    // this replaces the previous ScrollTrigger.getAll().kill() pattern.
-    const ctx = gsap.context(() => {
-      gsap.from(section.querySelectorAll('.animate-in'), {
-        y: 60,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.1,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: section,
-          start: 'top 80%',
-        },
-      });
-    }, section);
+    gsap.from(section.querySelectorAll('.animate-in'), {
+      y: 60,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.1,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: section,
+        start: 'top 80%',
+      },
+    });
 
-    return () => ctx.revert();
+    return () => {
+      ScrollTrigger.getAll().forEach((t) => t.kill());
+    };
   }, []);
 
   const handleSubmit = (e: React.FormEvent) => {

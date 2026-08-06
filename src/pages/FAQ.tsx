@@ -3,7 +3,6 @@ import Footer from '@/components/Footer';
 import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 const faqs = [
   {
@@ -39,8 +38,6 @@ const faqs = [
 ];
 
 export default function FAQ() {
-  const faqRef = useScrollReveal<HTMLElement>({ selector: '[data-slot="accordion-item"]', y: 20, stagger: 0.06 });
-
   return (
     <div className="bg-mosaic-cream min-h-screen">
       <Navbar />
@@ -59,7 +56,7 @@ export default function FAQ() {
           </div>
         </section>
 
-        <section ref={faqRef} className="w-full px-6 lg:px-12 pb-20">
+        <section className="w-full px-6 lg:px-12 pb-20">
           <div className="max-w-3xl mx-auto bg-white rounded-3xl p-8 md:p-10 border border-mosaic-purple/5">
             <Accordion type="single" collapsible className="w-full">
               {faqs.map((faq, i) => (

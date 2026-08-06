@@ -2,7 +2,6 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import WaitlistForm from '@/components/WaitlistForm';
 import { Star, Vote, Users, Sparkles, Heart, Megaphone } from 'lucide-react';
-import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 const perks = [
   {
@@ -38,8 +37,6 @@ const perks = [
 ];
 
 export default function FoundingMembers() {
-  const perksRef = useScrollReveal<HTMLElement>({ selector: '.perk-card', y: 36, stagger: 0.08 });
-
   return (
     <div className="bg-mosaic-cream min-h-screen">
       <Navbar />
@@ -61,7 +58,7 @@ export default function FoundingMembers() {
         </section>
 
         {/* Why Founding Membership */}
-        <section ref={perksRef} className="w-full px-6 lg:px-12 py-20 bg-white">
+        <section className="w-full px-6 lg:px-12 py-20 bg-white">
           <div className="max-w-4xl mx-auto text-center mb-16">
             <h2 className="font-display text-4xl md:text-5xl font-semibold text-mosaic-purple mb-6">
               Why founding membership matters
@@ -77,7 +74,7 @@ export default function FoundingMembers() {
             {perks.map((perk) => (
               <div
                 key={perk.title}
-                className="perk-card bg-mosaic-cream rounded-2xl p-8 border border-mosaic-purple/5 hover:border-mosaic-orange/30 transition-all duration-300 group"
+                className="bg-mosaic-cream rounded-2xl p-8 border border-mosaic-purple/5 hover:border-mosaic-orange/30 transition-all duration-300 group"
               >
                 <div className="w-14 h-14 rounded-full bg-mosaic-purple flex items-center justify-center mb-6 group-hover:bg-mosaic-orange transition-colors">
                   <perk.icon className="w-7 h-7 text-white" />

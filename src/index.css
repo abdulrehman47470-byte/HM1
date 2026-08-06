@@ -35,9 +35,9 @@
     overflow-x: hidden;
   }
 
-  /* Scroll easing is owned by Lenis (see SmoothScroll.tsx) — leaving the
-     native CSS smooth-scroll on top of it causes the two to fight on
-     hash/anchor jumps, so it's intentionally left out here. */
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 /* Custom scrollbar */

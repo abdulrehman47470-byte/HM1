@@ -16,24 +16,21 @@ export default function About() {
     const section = sectionRef.current;
     if (!section) return;
 
-    // Scoped to this component's own tweens/triggers — reverting the whole
-    // context on unmount, rather than ScrollTrigger.getAll().kill(), avoids
-    // tearing down ScrollTriggers owned by other still-mounted components.
-    const ctx = gsap.context(() => {
-      gsap.from(section.querySelectorAll('.animate-in'), {
-        y: 60,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.1,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: section,
-          start: 'top 80%',
-        },
-      });
-    }, section);
+    gsap.from(section.querySelectorAll('.animate-in'), {
+      y: 60,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.1,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: section,
+        start: 'top 80%',
+      },
+    });
 
-    return () => ctx.revert();
+    return () => {
+      ScrollTrigger.getAll().forEach((t) => t.kill());
+    };
   }, []);
 
   return (
@@ -99,9 +96,6 @@ export default function About() {
                 <img
                   src="/images/logo.jpg"
                   alt="The Human Mosaic"
-                  width={800}
-                  height={800}
-                  loading="lazy"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-mosaic-purple/90 backdrop-blur-sm py-2 text-center">

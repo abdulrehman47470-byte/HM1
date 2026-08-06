@@ -1,32 +1,30 @@
-import { Suspense, lazy } from 'react'
 import { Routes, Route } from 'react-router'
 import ScrollToTop from './components/ScrollToTop'
-
-const Home = lazy(() => import('./pages/Home'))
-const About = lazy(() => import('./pages/About'))
-const Mission = lazy(() => import('./pages/Mission'))
-const FoundingMembers = lazy(() => import('./pages/FoundingMembers'))
-const Waitlist = lazy(() => import('./pages/Waitlist'))
-const FAQ = lazy(() => import('./pages/FAQ'))
-const Contact = lazy(() => import('./pages/Contact'))
-const NotFound = lazy(() => import('./pages/NotFound'))
+import SmoothScroll from './components/SmoothScroll'
+import Home from './pages/Home'
+import About from './pages/About'
+import Mission from './pages/Mission'
+import FoundingMembers from './pages/FoundingMembers'
+import Waitlist from './pages/Waitlist'
+import FAQ from './pages/FAQ'
+import Contact from './pages/Contact'
+import NotFound from './pages/NotFound'
 
 export default function App() {
   return (
     <>
+      <SmoothScroll />
       <ScrollToTop />
-      <Suspense fallback={null}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/mission" element={<Mission />} />
-          <Route path="/founding-members" element={<FoundingMembers />} />
-          <Route path="/waitlist" element={<Waitlist />} />
-          <Route path="/faq" element={<FAQ />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </Suspense>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/mission" element={<Mission />} />
+        <Route path="/founding-members" element={<FoundingMembers />} />
+        <Route path="/waitlist" element={<Waitlist />} />
+        <Route path="/faq" element={<FAQ />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
     </>
   )
 }

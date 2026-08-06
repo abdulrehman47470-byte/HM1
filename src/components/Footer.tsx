@@ -48,10 +48,10 @@ export default function Footer() {
               <img
                 src="/images/logo-mark.png"
                 alt="The Human Mosaic"
-                width={44}
-                height={44}
+                width={40}
+                height={40}
                 loading="lazy"
-                className="w-11 h-11 rounded-full object-cover shadow-sm shadow-black/10"
+                className="w-10 h-10 object-contain"
               />
               <span className="font-display text-xl font-semibold text-white">The Human Mosaic</span>
             </Link>

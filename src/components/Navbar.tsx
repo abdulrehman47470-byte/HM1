@@ -8,27 +8,17 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
 
-  // Close the mobile menu when the route changes — adjusted during render
-  // (rather than in an effect) so it can't fire a redundant extra render.
-  const [lastPathname, setLastPathname] = useState(location.pathname);
-  if (location.pathname !== lastPathname) {
-    setLastPathname(location.pathname);
-    setMobileOpen(false);
-  }
-
   useEffect(() => {
-    let queued = false;
     const handleScroll = () => {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(() => {
-        queued = false;
-        setIsScrolled(window.scrollY > 60);
-      });
+      setIsScrolled(window.scrollY > 60);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [location.pathname]);
 
   return (
     <>
@@ -42,21 +32,16 @@ export default function Navbar() {
         <div className="w-full px-6 lg:px-12">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-3.5 group shrink-0">
+            <Link to="/" className="flex items-center gap-3 group">
               <img
                 src="/images/logo-mark.png"
                 alt="The Human Mosaic"
-                width={56}
-                height={56}
-                className="w-11 h-11 md:w-14 md:h-14 rounded-full object-cover shadow-sm shadow-mosaic-purple/10 transition-transform duration-300 group-hover:scale-105"
+                width={64}
+                height={64}
+                className="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-105"
               />
-              <span className="flex flex-col leading-none">
-                <span className="font-display text-lg md:text-xl font-semibold tracking-tight text-mosaic-purple whitespace-nowrap">
-                  The Human Mosaic
-                </span>
-                <span className="hidden sm:block text-[10px] font-medium tracking-[0.2em] uppercase text-mosaic-orange mt-1">
-                  Every Piece Matters
-                </span>
+              <span className="font-display text-xl font-semibold tracking-tight text-mosaic-purple">
+                The Human Mosaic
               </span>
             </Link>
 
