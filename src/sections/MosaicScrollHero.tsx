@@ -308,14 +308,17 @@ export default function MosaicScrollHero() {
         />
 
         {/* Mobile scrim — text stacks to the bottom of the screen on phones (see
-            the content wrapper below), so the top ~45% stays fully clear for the
-            animation and the bottom fades to solid, keeping the text legible
-            without the two ever fighting for the same space. */}
+            the content wrapper below). The badge + heading sit much higher than
+            the fade previously covered (up to ~80% of the screen height once the
+            eyebrow badge is included), so on busier frames — the assembled mosaic
+            especially — they had no backdrop at all. Now the fade only clears the
+            top ~12%, just below the navbar, and stays strong the rest of the way
+            down so every line of text has a legible backdrop regardless of frame. */}
         <div
           className="absolute inset-0 pointer-events-none z-[2] md:hidden"
           style={{
             background:
-              'linear-gradient(to top, rgba(251,247,241,0.99) 0%, rgba(251,247,241,0.92) 30%, rgba(251,247,241,0.55) 48%, transparent 62%)',
+              'linear-gradient(to top, rgba(251,247,241,0.99) 0%, rgba(251,247,241,0.97) 55%, rgba(251,247,241,0.9) 78%, rgba(251,247,241,0.45) 90%, transparent 100%)',
           }}
         />
 
