@@ -22,7 +22,6 @@ import { motion, type Variants } from 'motion/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { WAITLIST_PATH } from '@/const';
-import MosaicParticles from '@/components/MosaicParticles';
 import SparkleBadge from '@/components/SparkleBadge';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -117,8 +116,13 @@ export default function MosaicScrollHero() {
         const scale = Math.max(pw / img.naturalWidth, ph / img.naturalHeight);
         const sw = img.naturalWidth * scale;
         const sh = img.naturalHeight * scale;
+        // Nudge the mosaic mark right of dead-center — "cover" scaling always
+        // has some horizontal overflow room (sw > pw) on wide viewports;
+        // shift into it, clamped so we never run out and reveal a gap.
+        const maxRightShift = Math.max(0, (sw - pw) / 2);
+        const rightShift = Math.min(pw * 0.08, maxRightShift);
         ctx.clearRect(0, 0, pw, ph);
-        ctx.drawImage(img, (pw - sw) / 2, (ph - sh) / 2, sw, sh);
+        ctx.drawImage(img, (pw - sw) / 2 + rightShift, (ph - sh) / 2, sw, sh);
         lastIdx = idx;
       }
     };
@@ -288,14 +292,6 @@ export default function MosaicScrollHero() {
 
           {/* Canvas — scroll-scrubbed frame sequence of the mosaic mark exploding & reforming */}
           <canvas ref={canvasRef} className="absolute inset-0 z-[1]" style={{ willChange: 'transform' }} />
-
-          {/* three.js depth layer — brand-colored tile particles drifting into the
-              mosaic cluster as you scroll */}
-          <MosaicParticles
-            containerRef={containerRef}
-            progressRef={particleProgressRef}
-            className="absolute inset-0 z-[1] pointer-events-none"
-          />
 
           {/* Directional wash (desktop/tablet only) — softens the left column
               behind the text for legibility while leaving the centre/right fully
