@@ -100,6 +100,12 @@ export default function MosaicScrollHero() {
     let lastWidth = -1;
     let lastHeight = -1;
     let running = false;
+    // Set once per resize (matches Tailwind's `md` breakpoint), not
+    // recomputed per frame — the right-shift is a desktop-only nudge to
+    // clear the left-aligned text column; on mobile the animation has its
+    // own dedicated box above the text (nothing to dodge), so it stays
+    // dead-centered there.
+    let isDesktop = false;
 
     const draw = (force = false) => {
       // Snappier tracking (0.15 vs the original 0.1) so the visual doesn't
@@ -116,11 +122,14 @@ export default function MosaicScrollHero() {
         const scale = Math.max(pw / img.naturalWidth, ph / img.naturalHeight);
         const sw = img.naturalWidth * scale;
         const sh = img.naturalHeight * scale;
-        // Nudge the mosaic mark right of dead-center — "cover" scaling always
-        // has some horizontal overflow room (sw > pw) on wide viewports;
+        // Nudge the mosaic mark right of dead-center on desktop — "cover"
+        // scaling always has some horizontal overflow room (sw > pw) there;
         // shift into it, clamped so we never run out and reveal a gap.
-        const maxRightShift = Math.max(0, (sw - pw) / 2);
-        const rightShift = Math.min(pw * 0.08, maxRightShift);
+        let rightShift = 0;
+        if (isDesktop) {
+          const maxRightShift = Math.max(0, (sw - pw) / 2);
+          rightShift = Math.min(pw * 0.08, maxRightShift);
+        }
         ctx.clearRect(0, 0, pw, ph);
         ctx.drawImage(img, (pw - sw) / 2 + rightShift, (ph - sh) / 2, sw, sh);
         lastIdx = idx;
@@ -132,6 +141,7 @@ export default function MosaicScrollHero() {
       const parent = canvas.parentElement!;
       const w = Math.floor(parent.clientWidth * dpr);
       const h = Math.floor(parent.clientHeight * dpr);
+      isDesktop = parent.clientWidth >= 768;
       // GSAP's pin release (end of the scrub) causes a transient reflow that
       // can fire this observer even when the box's actual pixel size hasn't
       // changed. Reassigning canvas.width/height clears the canvas outright,
