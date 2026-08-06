@@ -5,8 +5,8 @@
  * sticky canvas that steps through preloaded frames as the user scrolls,
  * lerp-smoothed for a cinematic feel, with a subtle mouse-driven 3D tilt.
  * Frames: public/frames/mosaic/ezgif-frame-001.jpg … 040.jpg (40 frames,
- * 960x540, ~1.8MB total) — scattered tiles drifting together into the
- * finished mosaic mark as you scroll.
+ * 1920x1080 Full HD, ~6.1MB total) — scattered tiles drifting together into
+ * the finished mosaic mark as you scroll.
  *
  * Perf: nothing here blocks first paint. The hero text, blobs and canvas
  * all render immediately; frame 1 is fetched with high priority so the
@@ -291,11 +291,14 @@ export default function MosaicScrollHero() {
           className="absolute inset-0 z-[1] pointer-events-none"
         />
 
-        {/* Directional wash — softens the left column behind the text for legibility while
-            leaving the centre/right fully clear, so the frame-sequence animation reads
-            unobstructed (same logic as the original roofing hero's left-darken gradient). */}
+        {/* Directional wash (desktop/tablet) — softens the left column behind the
+            text for legibility while leaving the centre/right fully clear, so the
+            frame-sequence animation reads unobstructed. On mobile the text stacks
+            full-width instead of sitting in a left column, so this left-to-right
+            fade doesn't backdrop it correctly — replaced below by a bottom-anchored
+            scrim on small screens. */}
         <div
-          className="absolute inset-0 pointer-events-none z-[2]"
+          className="absolute inset-0 pointer-events-none z-[2] hidden md:block"
           style={{
             background: [
               'linear-gradient(to right, rgba(251,247,241,0.97) 0%, rgba(251,247,241,0.78) 22%, rgba(251,247,241,0.18) 46%, transparent 60%)',
@@ -304,20 +307,34 @@ export default function MosaicScrollHero() {
           }}
         />
 
+        {/* Mobile scrim — text stacks to the bottom of the screen on phones (see
+            the content wrapper below), so the top ~45% stays fully clear for the
+            animation and the bottom fades to solid, keeping the text legible
+            without the two ever fighting for the same space. */}
+        <div
+          className="absolute inset-0 pointer-events-none z-[2] md:hidden"
+          style={{
+            background:
+              'linear-gradient(to top, rgba(251,247,241,0.99) 0%, rgba(251,247,241,0.92) 30%, rgba(251,247,241,0.55) 48%, transparent 62%)',
+          }}
+        />
+
         {/* Hero content — left-aligned so the frame-sequence animation stays fully
-            visible on the centre/right, same placement logic as the original hero.
+            visible on the centre/right on desktop. On mobile there's no room for a
+            side-by-side split, so content anchors to the bottom of the screen
+            instead, leaving the top clear for the animation (see the scrims above).
             Entrance + hover/tap micro-interactions run on Framer Motion; the
             frame-sequence and particle depth layer stay on GSAP/three, which is
             what they're actually suited for. */}
         <motion.div
           ref={contentRef}
-          className="relative z-20 h-full flex items-center px-6 sm:px-10 lg:px-16 xl:px-20"
+          className="relative z-20 h-full flex items-end md:items-center px-6 sm:px-10 lg:px-16 xl:px-20 pb-10 md:pb-0"
           variants={heroStagger}
           initial="hidden"
           animate="show"
         >
           <div className="max-w-md lg:max-w-lg text-left">
-            <motion.div variants={heroItem} className="flex items-center gap-3 mb-6">
+            <motion.div variants={heroItem} className="flex items-center gap-3 mb-3 md:mb-6">
               <span className="block w-8 h-px bg-mosaic-orange flex-shrink-0" />
               <span className="inline-flex items-center gap-2 bg-white/80 border border-mosaic-purple/10 rounded-full px-4 py-1.5">
                 <SparkleBadge className="w-4 h-4" />
@@ -329,7 +346,7 @@ export default function MosaicScrollHero() {
 
             <motion.h1
               variants={heroItem}
-              className="font-display text-4xl md:text-5xl xl:text-6xl font-semibold text-mosaic-purple leading-[1.08] mb-5"
+              className="font-display text-3xl sm:text-4xl md:text-5xl xl:text-6xl font-semibold text-mosaic-purple leading-[1.08] mb-3 md:mb-5"
             >
               Where every mind belongs.
               <br />
@@ -338,7 +355,7 @@ export default function MosaicScrollHero() {
 
             <motion.p
               variants={heroItem}
-              className="text-mosaic-charcoal/70 text-base md:text-lg mb-8 leading-relaxed max-w-md"
+              className="text-mosaic-charcoal/70 text-sm md:text-lg mb-5 md:mb-8 leading-relaxed max-w-md"
             >
               The Human Mosaic is a community initiative built to bring people together — supporting
               families, creating opportunity, and celebrating the connection and diversity that make us
