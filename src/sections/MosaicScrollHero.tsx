@@ -273,65 +273,57 @@ export default function MosaicScrollHero() {
     <div ref={containerRef} className="relative w-full" style={{ minHeight: '100vh' }}>
       <div
         ref={stickyRef}
-        className="w-full h-screen overflow-hidden bg-mosaic-cream"
+        className="relative w-full h-screen overflow-hidden bg-mosaic-cream flex flex-col md:block"
         style={{ perspective: '1400px' }}
       >
-        {/* Ambient brand blobs, sit under the canvas */}
-        <div className="mosaic-blob w-[420px] h-[420px] bg-mosaic-purple -top-32 -left-32 z-0" />
-        <div className="mosaic-blob w-[380px] h-[380px] bg-mosaic-orange top-10 -right-24 z-0" />
+        {/* Visual zone — the animation. On mobile this is its own box occupying
+            the top ~56% of the screen, so the text below never overlaps it (no
+            scrim needed — there's simply nothing to fade). On desktop it goes
+            back to a full-bleed absolute layer behind the text, which is what
+            the horizontal directional wash below is designed for. */}
+        <div className="relative w-full h-[56vh] shrink-0 overflow-hidden md:absolute md:inset-0 md:h-auto md:shrink">
+          {/* Ambient brand blobs, sit under the canvas */}
+          <div className="mosaic-blob w-[420px] h-[420px] bg-mosaic-purple -top-32 -left-32 z-0" />
+          <div className="mosaic-blob w-[380px] h-[380px] bg-mosaic-orange top-10 -right-24 z-0" />
 
-        {/* Canvas — scroll-scrubbed frame sequence of the mosaic mark exploding & reforming */}
-        <canvas ref={canvasRef} className="absolute inset-0 z-[1]" style={{ willChange: 'transform' }} />
+          {/* Canvas — scroll-scrubbed frame sequence of the mosaic mark exploding & reforming */}
+          <canvas ref={canvasRef} className="absolute inset-0 z-[1]" style={{ willChange: 'transform' }} />
 
-        {/* three.js depth layer — brand-colored tile particles drifting into the
-            mosaic cluster as you scroll */}
-        <MosaicParticles
-          containerRef={containerRef}
-          progressRef={particleProgressRef}
-          className="absolute inset-0 z-[1] pointer-events-none"
-        />
+          {/* three.js depth layer — brand-colored tile particles drifting into the
+              mosaic cluster as you scroll */}
+          <MosaicParticles
+            containerRef={containerRef}
+            progressRef={particleProgressRef}
+            className="absolute inset-0 z-[1] pointer-events-none"
+          />
 
-        {/* Directional wash (desktop/tablet) — softens the left column behind the
-            text for legibility while leaving the centre/right fully clear, so the
-            frame-sequence animation reads unobstructed. On mobile the text stacks
-            full-width instead of sitting in a left column, so this left-to-right
-            fade doesn't backdrop it correctly — replaced below by a bottom-anchored
-            scrim on small screens. */}
-        <div
-          className="absolute inset-0 pointer-events-none z-[2] hidden md:block"
-          style={{
-            background: [
-              'linear-gradient(to right, rgba(251,247,241,0.97) 0%, rgba(251,247,241,0.78) 22%, rgba(251,247,241,0.18) 46%, transparent 60%)',
-              'linear-gradient(to top, rgba(251,247,241,0.45) 0%, transparent 20%)',
-            ].join(', '),
-          }}
-        />
+          {/* Directional wash (desktop/tablet only) — softens the left column
+              behind the text for legibility while leaving the centre/right fully
+              clear, so the frame-sequence animation reads unobstructed. Not
+              needed on mobile since the visual zone above has no text over it
+              at all. */}
+          <div
+            className="absolute inset-0 pointer-events-none z-[2] hidden md:block"
+            style={{
+              background: [
+                'linear-gradient(to right, rgba(251,247,241,0.97) 0%, rgba(251,247,241,0.78) 22%, rgba(251,247,241,0.18) 46%, transparent 60%)',
+                'linear-gradient(to top, rgba(251,247,241,0.45) 0%, transparent 20%)',
+              ].join(', '),
+            }}
+          />
+        </div>
 
-        {/* Mobile scrim — text stacks to the bottom of the screen on phones (see
-            the content wrapper below). The badge + heading sit much higher than
-            the fade previously covered (up to ~80% of the screen height once the
-            eyebrow badge is included), so on busier frames — the assembled mosaic
-            especially — they had no backdrop at all. Now the fade only clears the
-            top ~12%, just below the navbar, and stays strong the rest of the way
-            down so every line of text has a legible backdrop regardless of frame. */}
-        <div
-          className="absolute inset-0 pointer-events-none z-[2] md:hidden"
-          style={{
-            background:
-              'linear-gradient(to top, rgba(251,247,241,0.99) 0%, rgba(251,247,241,0.97) 55%, rgba(251,247,241,0.9) 78%, rgba(251,247,241,0.45) 90%, transparent 100%)',
-          }}
-        />
-
-        {/* Hero content — left-aligned so the frame-sequence animation stays fully
-            visible on the centre/right on desktop. On mobile there's no room for a
-            side-by-side split, so content anchors to the bottom of the screen
-            instead, leaving the top clear for the animation (see the scrims above).
-            Entrance + hover/tap micro-interactions run on Framer Motion; the
-            frame-sequence and particle depth layer stay on GSAP/three, which is
-            what they're actually suited for. */}
+        {/* Hero content. On mobile this is a plain in-flow block *below* the
+            visual zone — solid background, zero overlap with the animation, so
+            both are fully visible at once instead of competing for the same
+            space. On desktop it reverts to the original absolute overlay,
+            left-aligned over the full-bleed animation. Entrance + hover/tap
+            micro-interactions run on Framer Motion; the frame-sequence and
+            particle depth layer stay on GSAP/three, which is what they're
+            actually suited for. */}
         <motion.div
           ref={contentRef}
-          className="relative z-20 h-full flex items-end md:items-center px-6 sm:px-10 lg:px-16 xl:px-20 pb-10 md:pb-0"
+          className="relative z-20 flex-1 flex items-start md:absolute md:inset-0 md:h-full md:flex md:items-center bg-mosaic-cream md:bg-transparent px-6 sm:px-10 lg:px-16 xl:px-20 pt-8 md:pt-0"
           variants={heroStagger}
           initial="hidden"
           animate="show"
@@ -387,8 +379,11 @@ export default function MosaicScrollHero() {
           </div>
         </motion.div>
 
-        {/* Scroll cue — kept on the right, clear of the left-aligned text column */}
-        <div className="absolute bottom-8 right-8 lg:right-14 z-20 flex flex-col items-center gap-2">
+        {/* Scroll cue — desktop only. It's positioned for the narrow left-aligned
+            text column there; on mobile the text is now full-width below the
+            animation (see the content block above), so this would just crowd
+            the paragraph instead of sitting in open space. */}
+        <div className="hidden md:flex absolute bottom-8 right-8 lg:right-14 z-20 flex-col items-center gap-2">
           <span
             className="text-mosaic-purple/30 uppercase tracking-[0.35em] text-[8px]"
             style={{ writingMode: 'vertical-rl' }}

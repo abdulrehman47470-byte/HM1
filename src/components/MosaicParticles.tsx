@@ -114,11 +114,17 @@ export default function MosaicParticles({
       renderer.render(scene, camera);
     };
 
+    // Sized off the canvas's own parent box (the visual zone), not the outer
+    // scroll-trigger container — that container spans the whole pin+scrub
+    // distance (well over a screen tall while pinned), so sizing the renderer
+    // off it would badly mismatch the canvas's actual on-screen box, which is
+    // set by CSS relative to its immediate parent.
+    const visualBox = canvas.parentElement!;
     let lastWidth = -1;
     let lastHeight = -1;
     const resize = () => {
-      const w = container.clientWidth;
-      const h = container.clientHeight;
+      const w = visualBox.clientWidth;
+      const h = visualBox.clientHeight;
       // Same guard as the frame-sequence canvas: skip no-op resizes (e.g.
       // the transient reflow when GSAP's pin releases at the end of the
       // scrub) and re-render immediately rather than waiting a tick, so
@@ -133,7 +139,7 @@ export default function MosaicParticles({
     };
     resize();
     const ro = new ResizeObserver(resize);
-    ro.observe(container);
+    ro.observe(visualBox);
 
     let rafId = 0;
     let running = false;
