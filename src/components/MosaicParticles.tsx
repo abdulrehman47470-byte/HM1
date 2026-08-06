@@ -99,25 +99,10 @@ export default function MosaicParticles({
     const points = new THREE.Points(geometry, material);
     scene.add(points);
 
-    const resize = () => {
-      const w = container.clientWidth;
-      const h = container.clientHeight;
-      renderer.setSize(w, h, false);
-      camera.aspect = w / Math.max(h, 1);
-      camera.updateProjectionMatrix();
-    };
-    resize();
-    const ro = new ResizeObserver(resize);
-    ro.observe(container);
-
     let progressCurrent = 0;
-
     const posAttr = geometry.attributes.position as THREE.BufferAttribute;
-    let rafId = 0;
-    let running = false;
 
-    const tick = () => {
-      progressCurrent += (progressRef.current - progressCurrent) * 0.08;
+    const renderFrame = () => {
       for (let i = 0; i < PARTICLE_COUNT; i++) {
         const i3 = i * 3;
         posAttr.array[i3] = scatter[i3] + (settled[i3] - scatter[i3]) * progressCurrent;
@@ -127,6 +112,35 @@ export default function MosaicParticles({
       posAttr.needsUpdate = true;
       points.rotation.y = progressCurrent * 0.6;
       renderer.render(scene, camera);
+    };
+
+    let lastWidth = -1;
+    let lastHeight = -1;
+    const resize = () => {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      // Same guard as the frame-sequence canvas: skip no-op resizes (e.g.
+      // the transient reflow when GSAP's pin releases at the end of the
+      // scrub) and re-render immediately rather than waiting a tick, so
+      // this layer can't contribute its own blank flash alongside it.
+      if (w === lastWidth && h === lastHeight) return;
+      lastWidth = w;
+      lastHeight = h;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / Math.max(h, 1);
+      camera.updateProjectionMatrix();
+      renderFrame();
+    };
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(container);
+
+    let rafId = 0;
+    let running = false;
+
+    const tick = () => {
+      progressCurrent += (progressRef.current - progressCurrent) * 0.08;
+      renderFrame();
       rafId = requestAnimationFrame(tick);
     };
 

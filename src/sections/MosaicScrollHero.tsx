@@ -86,36 +86,28 @@ export default function MosaicScrollHero() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'medium';
-    // The source frames read a touch flat/dull at native levels — a light
-    // saturation + brightness lift makes the tile colors pop without looking
-    // over-processed. Cheap: applied once per draw call, not per RAF tick.
-    ctx.filter = 'saturate(1.25) brightness(1.06) contrast(1.03)';
+    const FILTER = 'saturate(1.4) brightness(1.1) contrast(1.05)';
 
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const parent = canvas.parentElement!;
-      canvas.width = Math.floor(parent.clientWidth * dpr);
-      canvas.height = Math.floor(parent.clientHeight * dpr);
-      canvas.style.width = `${parent.clientWidth}px`;
-      canvas.style.height = `${parent.clientHeight}px`;
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'medium';
-      ctx.filter = 'saturate(1.25) brightness(1.06) contrast(1.03)';
-      lastIdx = -1; // force a redraw at the new size
-    };
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    // The source frames read a touch flat/dull at native levels — a
+    // saturation + brightness lift makes the tile colors pop without
+    // blowing out to white. Cheap: applied once per draw call, not per
+    // RAF tick.
+    ctx.filter = FILTER;
 
     const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
     let lastIdx = -1;
+    let lastWidth = -1;
+    let lastHeight = -1;
     let running = false;
 
-    const draw = () => {
+    const draw = (force = false) => {
       // Snappier tracking (0.15 vs the original 0.1) so the visual doesn't
       // feel like it's dragging a beat behind the scroll position.
       currentFrameRef.current = lerp(currentFrameRef.current, targetFrameRef.current, 0.15);
       const idx = Math.round(currentFrameRef.current);
-      if (idx === lastIdx) return;
+      if (idx === lastIdx && !force) return;
 
       const img = imagesRef.current[Math.min(idx, TOTAL_FRAMES - 1)];
       const pw = canvas.width;
@@ -129,6 +121,33 @@ export default function MosaicScrollHero() {
         ctx.drawImage(img, (pw - sw) / 2, (ph - sh) / 2, sw, sh);
         lastIdx = idx;
       }
+    };
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const parent = canvas.parentElement!;
+      const w = Math.floor(parent.clientWidth * dpr);
+      const h = Math.floor(parent.clientHeight * dpr);
+      // GSAP's pin release (end of the scrub) causes a transient reflow that
+      // can fire this observer even when the box's actual pixel size hasn't
+      // changed. Reassigning canvas.width/height clears the canvas outright,
+      // so skip it unless the size genuinely changed — this is what was
+      // producing the blank "blink" right as the animation finished.
+      if (w === lastWidth && h === lastHeight) return;
+      lastWidth = w;
+      lastHeight = h;
+
+      canvas.width = w;
+      canvas.height = h;
+      canvas.style.width = `${parent.clientWidth}px`;
+      canvas.style.height = `${parent.clientHeight}px`;
+      // Resizing the canvas resets all context state, so re-apply it.
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.filter = FILTER;
+      // Redraw immediately, synchronously, in the same task that resized —
+      // waiting for the next rAF tick is exactly the gap that blinked.
+      draw(true);
     };
 
     const tick = () => {
@@ -187,17 +206,21 @@ export default function MosaicScrollHero() {
   useEffect(() => {
     if (!containerRef.current || !stickyRef.current) return;
 
-    const vh = window.innerHeight;
-    const scrollPerFrame = Math.max(16, vh * 0.03);
-    const scrubDistance = TOTAL_FRAMES * scrollPerFrame;
+    // `end` is a function, not a fixed pixel number — ScrollTrigger
+    // re-evaluates function-valued start/end on every refresh (which it
+    // already runs on window resize), so rotating a phone or resizing the
+    // browser recalculates the scrub distance against the *current*
+    // viewport instead of the one at first mount.
+    const scrubDistance = () => TOTAL_FRAMES * Math.max(16, window.innerHeight * 0.03);
 
     const st = ScrollTrigger.create({
       trigger: containerRef.current,
       start: 'top top',
-      end: `+=${scrubDistance}`,
+      end: () => `+=${scrubDistance()}`,
       pin: stickyRef.current,
       pinSpacing: true,
       anticipatePin: 1,
+      invalidateOnRefresh: true,
       onUpdate: (self) => {
         targetFrameRef.current = self.progress * (TOTAL_FRAMES - 1);
         particleProgressRef.current = self.progress;
