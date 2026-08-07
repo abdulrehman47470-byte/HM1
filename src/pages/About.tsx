@@ -108,9 +108,6 @@ export default function About() {
                     decoding="async"
                     className="w-full h-full object-contain"
                   />
-                  <span className="absolute bottom-4 right-4 bg-mosaic-purple text-white text-[10px] font-semibold tracking-wide px-3 py-1.5 rounded-full shadow-md">
-                    Founder photo coming soon
-                  </span>
                 </div>
               </div>
             </div>
