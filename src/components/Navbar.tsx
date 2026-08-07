@@ -51,7 +51,7 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   to={link.href}
-                  className={`text-sm font-medium tracking-wide transition-colors duration-300 ${
+                  className={`text-base font-medium tracking-wide transition-colors duration-300 ${
                     location.pathname === link.href
                       ? 'text-mosaic-orange'
                       : 'text-mosaic-charcoal/70 hover:text-mosaic-purple'

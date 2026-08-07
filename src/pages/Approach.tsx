@@ -175,6 +175,8 @@ export default function Approach() {
                   src="/images/logo-mark.png"
                   alt=""
                   aria-hidden="true"
+                  loading="lazy"
+                  decoding="async"
                   className="absolute -top-4 -right-4 w-24 h-24 object-contain opacity-[0.07] pointer-events-none select-none"
                 />
                 <h3 className="font-display text-xs font-bold tracking-[0.25em] uppercase text-mosaic-orange mb-4">
@@ -192,6 +194,8 @@ export default function Approach() {
                   src="/images/logo-mark.png"
                   alt=""
                   aria-hidden="true"
+                  loading="lazy"
+                  decoding="async"
                   className="absolute -top-4 -right-4 w-24 h-24 object-contain opacity-[0.07] pointer-events-none select-none"
                 />
                 <h3 className="font-display text-xs font-bold tracking-[0.25em] uppercase text-mosaic-green mb-4">
@@ -246,6 +250,8 @@ export default function Approach() {
                     src="/images/logo-mark.png"
                     alt=""
                     aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
                     className="absolute -bottom-6 -right-6 w-28 h-28 object-contain opacity-[0.06] pointer-events-none select-none"
                   />
                   <div className="w-14 h-14 rounded-full bg-mosaic-purple flex items-center justify-center mb-6 mx-auto group-hover:bg-mosaic-orange transition-colors">
@@ -330,6 +336,8 @@ export default function Approach() {
                     src="/images/logo-mark.png"
                     alt=""
                     aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
                     className="absolute -top-5 -right-5 w-20 h-20 object-contain opacity-[0.07] pointer-events-none select-none"
                   />
                   <h3 className="font-display text-sm font-bold tracking-[0.15em] uppercase text-mosaic-orange mb-2">
@@ -412,6 +420,8 @@ export default function Approach() {
                     src="/images/logo-mark.png"
                     alt=""
                     aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
                     className="absolute -bottom-5 -right-5 w-20 h-20 object-contain opacity-[0.06] pointer-events-none select-none"
                   />
                   <h3 className="font-display text-lg font-semibold text-mosaic-purple mb-2">{role.title}</h3>

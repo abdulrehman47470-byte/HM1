@@ -6,14 +6,20 @@ export default function FounderTeaserSection() {
     <section className="w-full px-6 lg:px-12 py-24 bg-mosaic-cream">
       <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
         <div className="lg:col-span-2">
-          <div className="relative aspect-square rounded-3xl overflow-hidden bg-white">
-            <img
-              src="/images/logo.jpg"
-              alt="The Human Mosaic"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-x-0 bottom-0 bg-mosaic-purple/90 backdrop-blur-sm py-2 text-center">
-              <span className="text-white/80 text-xs">Founder photo coming soon</span>
+          <div className="relative">
+            <div className="mosaic-blob w-48 h-48 bg-mosaic-orange -top-6 -left-6" />
+            <div className="mosaic-blob w-36 h-36 bg-mosaic-green -bottom-4 -right-4" />
+            <div className="relative aspect-square rounded-3xl overflow-hidden bg-white border border-mosaic-purple/5 shadow-xl shadow-mosaic-purple/10 flex items-center justify-center p-10">
+              <img
+                src="/images/logo.jpg"
+                alt="The Human Mosaic mosaic mark"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-contain"
+              />
+              <span className="absolute bottom-4 right-4 bg-mosaic-purple text-white text-[10px] font-semibold tracking-wide px-3 py-1.5 rounded-full shadow-md">
+                Founder photo coming soon
+              </span>
             </div>
           </div>
         </div>

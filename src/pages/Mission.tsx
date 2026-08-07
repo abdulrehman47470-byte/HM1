@@ -66,6 +66,8 @@ export default function Mission() {
                   src="/images/logo-mark.png"
                   alt=""
                   aria-hidden="true"
+                  loading="lazy"
+                  decoding="async"
                   className="absolute -bottom-8 -right-8 w-32 h-32 object-contain opacity-[0.05] pointer-events-none select-none"
                 />
                 <div className="w-20 h-20 rounded-full bg-mosaic-purple flex items-center justify-center shrink-0 relative z-10">
