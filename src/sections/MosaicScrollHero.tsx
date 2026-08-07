@@ -5,7 +5,7 @@
  * sticky canvas that steps through preloaded frames as the user scrolls,
  * lerp-smoothed for a cinematic feel, with a subtle mouse-driven 3D tilt.
  * Frames: public/frames/mosaic/ezgif-frame-001.jpg … 040.jpg (40 frames,
- * 1920x1080 Full HD, ~6.1MB total) — scattered tiles drifting together into
+ * 1920x1080 Full HD, ~3.8MB total) — scattered tiles drifting together into
  * the finished mosaic mark as you scroll.
  *
  * Perf: nothing here blocks first paint. The hero text, blobs and canvas
