@@ -102,29 +102,29 @@ export default function Contact() {
                   <div className="text-mosaic-purple font-display font-semibold group-hover:text-mosaic-orange transition-colors">
                     {CONTACT_EMAIL}
                   </div>
-                  <div className="text-xs text-mosaic-charcoal/40 mt-1">(Placeholder — update with real contact email)</div>
                 </div>
               </a>
 
-              <div>
-                <div className="text-mosaic-charcoal/50 text-sm mb-3">Follow along</div>
-                <div className="flex items-center gap-3">
-                  {SOCIAL_LINKS.map((social) => {
-                    const Icon = socialIcons[social.label] ?? Instagram;
-                    return (
-                      <a
-                        key={social.label}
-                        href={social.href}
-                        aria-label={social.label}
-                        className="w-11 h-11 rounded-full bg-white border border-mosaic-purple/10 hover:bg-mosaic-orange hover:border-mosaic-orange flex items-center justify-center transition-colors group"
-                      >
-                        <Icon className="w-5 h-5 text-mosaic-purple group-hover:text-white transition-colors" />
-                      </a>
-                    );
-                  })}
+              {SOCIAL_LINKS.length > 0 && (
+                <div>
+                  <div className="text-mosaic-charcoal/50 text-sm mb-3">Follow along</div>
+                  <div className="flex items-center gap-3">
+                    {SOCIAL_LINKS.map((social) => {
+                      const Icon = socialIcons[social.label] ?? Instagram;
+                      return (
+                        <a
+                          key={social.label}
+                          href={social.href}
+                          aria-label={social.label}
+                          className="w-11 h-11 rounded-full bg-white border border-mosaic-purple/10 hover:bg-mosaic-orange hover:border-mosaic-orange flex items-center justify-center transition-colors group"
+                        >
+                          <Icon className="w-5 h-5 text-mosaic-purple group-hover:text-white transition-colors" />
+                        </a>
+                      );
+                    })}
+                  </div>
                 </div>
-                <div className="text-xs text-mosaic-charcoal/40 mt-3">(Placeholder links — update with real profile URLs)</div>
-              </div>
+              )}
             </div>
 
             {/* Contact Form */}

@@ -69,25 +69,30 @@ export default function About() {
                 A vision for community, built from the ground up
               </h2>
               <p className="text-mosaic-charcoal/70 text-lg leading-relaxed mb-6">
-                The Human Mosaic began with a simple belief: community shouldn't be something you have to go
-                looking for — it should be something built intentionally, for everyone, from families to
-                individuals to the people who support them. The idea was to create something scalable, not a
-                one-time effort, but a lasting initiative that grows with the people it serves.
+                The Human Mosaic began with one family's experience of love, loss, diagnosis, and the
+                exhausting work of connecting systems that were never designed to connect. When the
+                founder's daughter was four, she lost her grandmother — after the two had formed an
+                extraordinary bond — and the family entered an unfamiliar world of grief support, play
+                therapy, psychology, books, and conversations with teachers. Years later, diagnoses of ADHD
+                and anxiety brought
+                occupational therapy, assessments, executive-function support, school accommodations,
+                funding applications, and waiting lists.
               </p>
               <p className="text-mosaic-charcoal/70 text-lg leading-relaxed mb-8">
-                Like a mosaic, the vision is that every person — every background, every mind, every story —
-                is a piece that makes the whole picture stronger. That idea is still being built in the open,
-                and founding members are being invited to help shape it from day one.
+                Every professional offered a valuable piece. No one helped connect the pieces. Like many
+                families, the founder became the coordinator — carrying the responsibility of weaving
+                together a path for which no map seemed to exist. The Human Mosaic exists so other families
+                don't have to do that alone.
               </p>
 
               <div className="bg-white rounded-2xl p-6 border border-dashed border-mosaic-purple/20 flex gap-4 items-start">
                 <Quote className="w-8 h-8 text-mosaic-orange shrink-0" />
                 <div>
                   <p className="text-mosaic-charcoal/70 italic mb-2">
-                    "Add the founder's personal story here — their background, what led them to start The
-                    Human Mosaic, and their vision for where it's headed."
+                    "I'm not building this because it's a good idea on paper. I'm building it because I
+                    lived the gap — and I'm not willing to quit until other families don't have to."
                   </p>
-                  <p className="text-sm text-mosaic-charcoal/40">— Founder Name, placeholder pending your input</p>
+                  <p className="text-sm text-mosaic-charcoal/40">— The Founder, The Human Mosaic</p>
                 </div>
               </div>
             </div>
@@ -113,15 +118,26 @@ export default function About() {
               What We're Building
             </h2>
             <p className="text-mosaic-charcoal/70 text-lg leading-relaxed mb-6">
-              The Human Mosaic is a scalable, mission-driven community initiative — the exact structure
-              (nonprofit or social enterprise) is still being finalized, but the mission isn't: build
-              community, support families, create opportunity, and grow a network rooted in connection and
-              diversity.
+              The Human Mosaic connects families, professionals, educators, employers, researchers,
+              governments, and community organizations to create lifelong pathways of belonging,
+              opportunity, and participation. We're not another therapy clinic, school program, or
+              single-issue nonprofit — we're the connector, the layer that helps every existing service work
+              better, together.
             </p>
-            <p className="text-mosaic-charcoal/70 text-lg leading-relaxed">
-              We're starting small and intentional — building a waitlist of people who believe in this vision
-              before we open our doors, so the first members can help shape what comes next.
+            <p className="text-mosaic-charcoal/70 text-lg leading-relaxed mb-8">
+              We're beginning with a founding cohort of 20–30 families, combining navigation resources, live
+              education, moderated peer community, and trusted partner access — so we can listen, measure,
+              and refine before expanding further. We're starting small and intentional, building a waitlist
+              of people who believe in this vision before we open our doors, so the first members can help
+              shape what comes next.
             </p>
+            <Link
+              to="/approach"
+              className="inline-flex items-center gap-2 text-mosaic-purple font-display font-semibold hover:text-mosaic-orange transition-colors"
+            >
+              See our full approach — the gap, the model, and how we begin
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </section>
 
@@ -133,7 +149,7 @@ export default function About() {
                 What Guides Us
               </h2>
               <p className="text-mosaic-charcoal/60 text-lg max-w-2xl mx-auto">
-                Six pieces of the same picture.
+                Five pieces of the same picture.
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

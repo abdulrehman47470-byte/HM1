@@ -25,5 +25,14 @@ export default defineConfig({
   build: {
     outDir: path.resolve(__dirname, "dist/public"),
     emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          "vendor-react": ["react", "react-dom", "react-router"],
+          "vendor-animation": ["gsap", "motion", "lottie-web"],
+          "vendor-data": ["@trpc/client", "@trpc/react-query", "@tanstack/react-query", "superjson"],
+        },
+      },
+    },
   },
 });

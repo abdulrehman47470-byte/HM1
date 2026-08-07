@@ -20,14 +20,10 @@ export default function FounderTeaserSection() {
         <div className="lg:col-span-3">
           <Quote className="w-10 h-10 text-mosaic-orange mb-4" />
           <p className="font-display text-2xl md:text-3xl text-mosaic-purple leading-snug mb-6">
-            "Add the founder's own words here — why The Human Mosaic exists, and the vision behind it."
+            "I'm not building this because it's a good idea on paper. I'm building it because I lived the
+            gap — and I'm not willing to quit until other families don't have to."
           </p>
-          <p className="text-mosaic-charcoal/60 leading-relaxed mb-2">
-            — Founder Name, Founder & Executive Director
-            <span className="block text-xs text-mosaic-charcoal/40 mt-1">
-              (Placeholder — replace with the real founder story once provided)
-            </span>
-          </p>
+          <p className="text-mosaic-charcoal/60 leading-relaxed mb-2">— Founder, The Human Mosaic</p>
           <Link
             to="/about"
             className="inline-flex items-center gap-2 mt-4 text-mosaic-purple font-display font-semibold hover:text-mosaic-orange transition-colors"

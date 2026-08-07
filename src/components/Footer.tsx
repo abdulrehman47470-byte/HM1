@@ -59,21 +59,23 @@ export default function Footer() {
               Where every mind belongs. Every piece matters. A community initiative built on connection,
               diversity, and growth.
             </p>
-            <div className="flex items-center gap-3">
-              {SOCIAL_LINKS.map((social) => {
-                const Icon = socialIcons[social.label] ?? Instagram;
-                return (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    aria-label={social.label}
-                    className="w-9 h-9 rounded-full bg-white/10 hover:bg-mosaic-orange flex items-center justify-center transition-colors"
-                  >
-                    <Icon className="w-4 h-4 text-white" />
-                  </a>
-                );
-              })}
-            </div>
+            {SOCIAL_LINKS.length > 0 && (
+              <div className="flex items-center gap-3">
+                {SOCIAL_LINKS.map((social) => {
+                  const Icon = socialIcons[social.label] ?? Instagram;
+                  return (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      aria-label={social.label}
+                      className="w-9 h-9 rounded-full bg-white/10 hover:bg-mosaic-orange flex items-center justify-center transition-colors"
+                    >
+                      <Icon className="w-4 h-4 text-white" />
+                    </a>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           {/* Explore */}

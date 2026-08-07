@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { ArrowRight } from 'lucide-react';
-import { MISSION_STATEMENT, MISSION_VALUES } from '@/lib/mission-data';
+import { MISSION_STATEMENT, MISSION_VALUES, VISION_STATEMENT, PHILOSOPHY_STATEMENT, LANGUAGE_NOTE } from '@/lib/mission-data';
 
 export default function Mission() {
   return (
@@ -27,17 +27,48 @@ export default function Mission() {
           </div>
         </section>
 
+        {/* Vision */}
+        <section className="w-full px-6 lg:px-12">
+          <div className="max-w-4xl mx-auto bg-mosaic-purple rounded-3xl p-10 md:p-14 text-center">
+            <span className="text-white/60 font-display text-xs font-bold tracking-[0.3em] uppercase">
+              Our Vision
+            </span>
+            <p className="text-white font-display text-xl md:text-2xl leading-relaxed mt-4">
+              {VISION_STATEMENT}
+            </p>
+          </div>
+        </section>
+
+        {/* Philosophy */}
+        <section className="w-full px-6 lg:px-12 py-20">
+          <div className="max-w-3xl mx-auto text-center">
+            <span className="text-mosaic-orange font-display text-sm font-bold tracking-[0.3em] uppercase">
+              Our Philosophy
+            </span>
+            <h2 className="font-display text-3xl md:text-4xl font-semibold text-mosaic-purple mt-4 mb-6">
+              Why we're called a mosaic
+            </h2>
+            <p className="text-mosaic-charcoal/70 text-lg leading-relaxed">{PHILOSOPHY_STATEMENT}</p>
+          </div>
+        </section>
+
         {/* Values Detail */}
         <section className="w-full px-6 lg:px-12 py-20">
           <div className="max-w-5xl mx-auto space-y-6">
             {MISSION_VALUES.map((value, i) => (
               <div
                 key={value.title}
-                className={`flex flex-col md:flex-row items-center gap-8 bg-white rounded-3xl p-8 md:p-10 border border-mosaic-purple/5 ${
+                className={`relative overflow-hidden flex flex-col md:flex-row items-center gap-8 bg-white rounded-3xl p-8 md:p-10 border border-mosaic-purple/5 ${
                   i % 2 === 1 ? 'md:flex-row-reverse' : ''
                 }`}
               >
-                <div className="w-20 h-20 rounded-full bg-mosaic-purple flex items-center justify-center shrink-0">
+                <img
+                  src="/images/logo-mark.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute -bottom-8 -right-8 w-32 h-32 object-contain opacity-[0.05] pointer-events-none select-none"
+                />
+                <div className="w-20 h-20 rounded-full bg-mosaic-purple flex items-center justify-center shrink-0 relative z-10">
                   <value.icon className="w-10 h-10 text-white" />
                 </div>
                 <div className="text-center md:text-left">
@@ -49,6 +80,16 @@ export default function Mission() {
                 </div>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* Note on Language */}
+        <section className="w-full px-6 lg:px-12 pb-4">
+          <div className="max-w-3xl mx-auto bg-white rounded-2xl p-6 md:p-8 border border-dashed border-mosaic-purple/20">
+            <h3 className="font-display text-sm font-bold tracking-[0.2em] uppercase text-mosaic-purple mb-3">
+              A Note on Language
+            </h3>
+            <p className="text-mosaic-charcoal/60 text-sm leading-relaxed">{LANGUAGE_NOTE}</p>
           </div>
         </section>
 

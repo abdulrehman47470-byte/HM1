@@ -1,4 +1,4 @@
-import { Users, Heart, DoorOpen, Handshake, Puzzle, Sprout, type LucideIcon } from 'lucide-react';
+import { Heart, Handshake, Users, Puzzle, Sprout, type LucideIcon } from 'lucide-react';
 
 export interface MissionValue {
   icon: LucideIcon;
@@ -8,49 +8,51 @@ export interface MissionValue {
 }
 
 export const MISSION_STATEMENT =
-  "The Human Mosaic exists to build community, support families, and create real opportunity — a place where connection, diversity, and growth aren't just values on a page, but the way we treat every person who walks through the door.";
+  "We exist to build communities where neurodivergent individuals and families are understood, supported, connected, and empowered to thrive. Our work is rooted in one simple belief: belonging should never depend on how someone's brain works.";
+
+export const VISION_STATEMENT =
+  "We envision a future where every neurodivergent person has the opportunity to participate fully in school, work, relationships, recreation, and community life. A future where families experience confidence instead of confusion. Where educators feel equipped rather than overwhelmed. Where employers recognize strengths before limitations. Where communities are intentionally designed for inclusion — not retrofitted after barriers appear. A future where every mind belongs.";
+
+export const PHILOSOPHY_STATEMENT =
+  "We believe neurodiversity is a natural part of humanity. We reject the idea that people need to be fixed in order to belong. We believe environments can evolve. Communities can learn. Systems can improve. Support can be coordinated. Belonging can become intentional. When communities become more inclusive for neurodivergent individuals, they become better communities for everyone. A mosaic is beautiful because of its distinct, uneven, individually shaped pieces — not despite them. Every piece matters to the whole image, and no piece is asked to look like the one beside it in order to belong.";
+
+export const LANGUAGE_NOTE =
+  "Language around neurodivergence continues to evolve, and people who identify as neurodivergent hold a range of views on preferred terminology. THM uses identity-first and person-first language interchangeably, and encourages families, partners, and staff to follow the preference of the individual or family in front of them rather than a fixed house style. THM avoids deficit-based language in favor of language that describes difference without implying something broken needs fixing.";
 
 export const MISSION_VALUES: MissionValue[] = [
   {
-    icon: Users,
-    title: 'Community',
-    description: 'A place to belong, not just a place to visit.',
-    detail:
-      'We are building spaces — in person and online — where people find each other, show up for each other, and know they are not navigating life alone.',
-  },
-  {
     icon: Heart,
-    title: 'Family',
-    description: 'Supporting the people who hold everything together.',
+    title: 'Belonging Before Compliance',
+    description: 'We measure success by belonging — not policy checkboxes.',
     detail:
-      'Families are the foundation of every community. We exist to lighten their load with resources, support, and a network that shows up when it matters.',
-  },
-  {
-    icon: DoorOpen,
-    title: 'Opportunity',
-    description: 'Opening doors, not gatekeeping them.',
-    detail:
-      'From mentorship to access to resources, we are focused on creating real, tangible paths forward for the people and families we serve.',
+      'We measure success by whether people feel they truly belong — not merely whether a policy or accommodation checkbox has been completed.',
   },
   {
     icon: Handshake,
-    title: 'Connection',
-    description: 'Every relationship is a piece of the mosaic.',
+    title: 'Connection Over Competition',
+    description: 'We build bridges between existing services, not competitors to them.',
     detail:
-      'We believe meaningful connection — between neighbors, generations, and communities — is what makes growth sustainable rather than fleeting.',
+      'We build bridges between existing services rather than competing with the professionals and organizations already doing excellent work.',
+  },
+  {
+    icon: Users,
+    title: 'Families at the Center',
+    description: "Every program starts with families' lived reality.",
+    detail:
+      'Every program is designed around the lived reality of families first, then extended outward to schools, employers, and systems.',
   },
   {
     icon: Puzzle,
-    title: 'Diversity',
-    description: 'Every mind, every background, every piece matters.',
+    title: 'Dignity in Every Interaction',
+    description: 'Families are the experts on their own experience — always.',
     detail:
-      'Like a mosaic, our strength comes from difference. We are building a community where every piece — every person — is essential to the whole picture.',
+      'Neurodivergent individuals and their families are treated as the experts on their own experience, never as problems to be managed.',
   },
   {
     icon: Sprout,
-    title: 'Growth',
-    description: 'Built to grow with the people it serves.',
+    title: 'Evidence-Informed, Never Evidence-Bound',
+    description: 'Grounded in research, guided by what actually helps.',
     detail:
-      'The Human Mosaic is designed to scale thoughtfully — growing our impact and our reach without losing the personal connection we started with.',
+      'We draw on research and professional expertise while staying grounded in what families tell us actually helps in daily life.',
   },
 ];

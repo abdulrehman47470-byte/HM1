@@ -3,21 +3,16 @@ export const LOGIN_PATH = "/login";
 export const ORG_NAME = "The Human Mosaic";
 export const ORG_TAGLINE = "Where every mind belongs. Every piece matters.";
 
-// TODO: replace with the client's real contact details once provided.
-export const CONTACT_EMAIL = "hello@thehumanmosaic.org";
-export const CONTACT_PHONE = "";
+export const CONTACT_EMAIL = "info@thehumanmosaic.com";
+export const CONTACT_PHONE = "778-859-1800";
 
-// TODO: replace with real social profile URLs once provided.
-export const SOCIAL_LINKS = [
-  { label: "Instagram", href: "#" },
-  { label: "Facebook", href: "#" },
-  { label: "LinkedIn", href: "#" },
-  { label: "X", href: "#" },
-];
+// No social profiles are set up yet — populate once the client creates them.
+export const SOCIAL_LINKS: { label: string; href: string }[] = [];
 
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
+  { label: "Our Approach", href: "/approach" },
   { label: "Mission & Values", href: "/mission" },
   { label: "Founding Members", href: "/founding-members" },
   { label: "FAQ", href: "/faq" },
