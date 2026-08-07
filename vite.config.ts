@@ -29,7 +29,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           "vendor-react": ["react", "react-dom", "react-router"],
-          "vendor-animation": ["gsap", "motion", "lottie-web"],
+          "vendor-animation": ["gsap", "motion"],
           "vendor-data": ["@trpc/client", "@trpc/react-query", "@tanstack/react-query", "superjson"],
         },
       },

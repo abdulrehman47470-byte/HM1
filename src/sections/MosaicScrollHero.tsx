@@ -15,14 +15,19 @@
  * gate. The scroll-scrubber degrades gracefully to whatever frame is
  * already loaded (see the `complete` check in the render loop below).
  */
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, Suspense, lazy } from 'react';
 import { Link } from 'react-router';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import { motion, type Variants } from 'motion/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { WAITLIST_PATH } from '@/const';
-import SparkleBadge from '@/components/SparkleBadge';
+
+// lottie-web (used only for this badge's looping twinkle) is a sizeable
+// library for one decorative icon — code-split it so it downloads after
+// the hero's first paint instead of blocking it. The static Sparkles glyph
+// below renders instantly in its place until the real one is ready.
+const SparkleBadge = lazy(() => import('@/components/SparkleBadge'));
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -338,7 +343,9 @@ export default function MosaicScrollHero() {
             <motion.div variants={heroItem} className="flex items-center gap-3 mb-3 md:mb-6">
               <span className="block w-8 h-px bg-mosaic-orange flex-shrink-0" />
               <span className="inline-flex items-center gap-2 bg-white/80 border border-mosaic-purple/10 rounded-full px-4 py-1.5">
-                <SparkleBadge className="w-4 h-4" />
+                <Suspense fallback={<Sparkles className="w-4 h-4 text-mosaic-purple" />}>
+                  <SparkleBadge className="w-4 h-4" />
+                </Suspense>
                 <span className="text-xs font-semibold text-mosaic-purple tracking-wide uppercase">
                   Now accepting founding members
                 </span>
