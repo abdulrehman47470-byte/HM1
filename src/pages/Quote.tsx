@@ -6,6 +6,7 @@ import { Send, CheckCircle2, Phone, Shield } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { trpc } from '@/providers/trpc';
+import { submitToFormspree } from '@/lib/formspree';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -41,16 +42,9 @@ export default function Quote() {
     message: '',
   });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
-  const quoteMutation = trpc.quote.submit.useMutation({
-    onSuccess: () => {
-      setSubmitted(true);
-      setFormData({
-        name: '', email: '', phone: '', address: '',
-        serviceType: '', roofSize: '', message: '',
-      });
-    },
-  });
+  const quoteMutation = trpc.quote.submit.useMutation();
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -73,16 +67,30 @@ export default function Quote() {
     };
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.phone) return;
-    quoteMutation.mutate({
-      ...formData,
-      serviceType: formData.serviceType || undefined,
-      roofSize: formData.roofSize || undefined,
-      address: formData.address || undefined,
-      message: formData.message || undefined,
-    });
+    setSubmitting(true);
+    try {
+      await submitToFormspree('Quote Request Form', formData);
+      // Best-effort: also persist to the database if it's configured.
+      quoteMutation.mutate({
+        ...formData,
+        serviceType: formData.serviceType || undefined,
+        roofSize: formData.roofSize || undefined,
+        address: formData.address || undefined,
+        message: formData.message || undefined,
+      });
+      setSubmitted(true);
+      setFormData({
+        name: '', email: '', phone: '', address: '',
+        serviceType: '', roofSize: '', message: '',
+      });
+    } catch {
+      alert('Something went wrong sending your request. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -234,11 +242,11 @@ export default function Quote() {
 
                       <button
                         type="submit"
-                        disabled={quoteMutation.isPending}
+                        disabled={submitting}
                         className="w-full inline-flex items-center justify-center gap-2 bg-[#d91d1d] hover:bg-[#b81818] text-white px-8 py-4 font-display text-sm font-bold tracking-wide transition-all duration-300 disabled:opacity-50 hover:scale-[1.02]"
                       >
                         <Send className="w-4 h-4" />
-                        {quoteMutation.isPending ? 'SUBMITTING...' : 'REQUEST FREE ESTIMATE'}
+                        {submitting ? 'SUBMITTING...' : 'REQUEST FREE ESTIMATE'}
                       </button>
                     </form>
                   </div>

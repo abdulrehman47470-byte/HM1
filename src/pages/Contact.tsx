@@ -5,6 +5,7 @@ import { Mail, Send, CheckCircle2, Instagram, Facebook, Linkedin, X as XIcon } f
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CONTACT_EMAIL, SOCIAL_LINKS } from '@/const';
+import { submitToFormspree } from '@/lib/formspree';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,6 +20,7 @@ export default function Contact() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -41,11 +43,18 @@ export default function Contact() {
     };
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
-    // Front-end only for now — wire this up to a tRPC mutation once a database is configured.
-    setSubmitted(true);
+    setSubmitting(true);
+    try {
+      await submitToFormspree('Contact Form', formData);
+      setSubmitted(true);
+    } catch {
+      alert('Something went wrong sending your message. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -172,10 +181,11 @@ export default function Contact() {
                       </div>
                       <button
                         type="submit"
-                        className="w-full inline-flex items-center justify-center gap-2 bg-mosaic-purple hover:bg-mosaic-purple-dark text-white px-8 py-4 rounded-full font-display text-sm font-semibold tracking-wide transition-all duration-300"
+                        disabled={submitting}
+                        className="w-full inline-flex items-center justify-center gap-2 bg-mosaic-purple hover:bg-mosaic-purple-dark text-white px-8 py-4 rounded-full font-display text-sm font-semibold tracking-wide transition-all duration-300 disabled:opacity-50"
                       >
                         <Send className="w-4 h-4" />
-                        Send Message
+                        {submitting ? 'Sending...' : 'Send Message'}
                       </button>
                     </form>
                   </>

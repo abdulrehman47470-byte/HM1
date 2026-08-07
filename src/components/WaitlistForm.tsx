@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
+import { submitToFormspree } from '@/lib/formspree';
 
 interface WaitlistFormProps {
   compact?: boolean;
@@ -8,13 +9,20 @@ interface WaitlistFormProps {
 export default function WaitlistForm({ compact = false }: WaitlistFormProps) {
   const [formData, setFormData] = useState({ name: '', email: '', founding: true });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email) return;
-    // Front-end only for now — no backend is wired up yet.
-    // Once a database is configured this should call a tRPC mutation to persist the signup.
-    setSubmitted(true);
+    setSubmitting(true);
+    try {
+      await submitToFormspree('Waitlist Form', formData);
+      setSubmitted(true);
+    } catch {
+      alert('Something went wrong joining the waitlist. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (submitted) {
@@ -75,10 +83,11 @@ export default function WaitlistForm({ compact = false }: WaitlistFormProps) {
       </label>
       <button
         type="submit"
-        className="w-full inline-flex items-center justify-center gap-2 bg-mosaic-orange hover:bg-mosaic-orange-light text-white px-8 py-4 rounded-full font-display text-sm font-semibold tracking-wide transition-all duration-300"
+        disabled={submitting}
+        className="w-full inline-flex items-center justify-center gap-2 bg-mosaic-orange hover:bg-mosaic-orange-light text-white px-8 py-4 rounded-full font-display text-sm font-semibold tracking-wide transition-all duration-300 disabled:opacity-50"
       >
         <Sparkles className="w-4 h-4" />
-        Join the Waitlist
+        {submitting ? 'Joining...' : 'Join the Waitlist'}
         <ArrowRight className="w-4 h-4" />
       </button>
     </form>
