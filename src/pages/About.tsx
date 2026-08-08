@@ -38,7 +38,7 @@ export default function About() {
       <Navbar />
       <main>
         {/* Hero Banner */}
-        <section className="relative w-full pt-40 pb-20">
+        <section className="relative w-full pt-40 pb-8">
           <div className="mosaic-blob w-[420px] h-[420px] bg-mosaic-purple -top-32 -left-32" />
           <div className="mosaic-blob w-[320px] h-[320px] bg-mosaic-orange top-10 -right-16" />
           <div className="relative z-10 w-full px-6 lg:px-12 text-center">
@@ -59,7 +59,7 @@ export default function About() {
         </section>
 
         {/* Founder Story */}
-        <section ref={sectionRef} className="w-full px-6 lg:px-12 py-20">
+        <section ref={sectionRef} className="w-full px-6 lg:px-12 pt-8 pb-20">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center max-w-7xl mx-auto">
             <div className="animate-in order-2 lg:order-1">
               <span className="text-mosaic-orange font-display text-sm font-bold tracking-[0.3em] uppercase">
@@ -98,16 +98,27 @@ export default function About() {
             </div>
             <div className="animate-in order-1 lg:order-2">
               <div className="relative">
-                <div className="mosaic-blob w-48 h-48 bg-mosaic-orange -top-6 -right-6" />
-                <div className="mosaic-blob w-36 h-36 bg-mosaic-green -bottom-4 -left-4" />
-                <div className="relative aspect-square rounded-3xl overflow-hidden bg-white border border-mosaic-purple/5 shadow-xl shadow-mosaic-purple/10 flex items-center justify-center p-10">
+                <div className="mosaic-blob w-64 h-64 bg-mosaic-orange -top-10 -right-10" />
+                <div className="mosaic-blob w-52 h-52 bg-mosaic-green -bottom-10 -left-10" />
+                <div className="relative z-10">
                   <img
-                    src="/images/logo.jpg"
-                    alt="The Human Mosaic mosaic mark"
+                    src="/images/logo-mark.png"
+                    alt="The Human Mosaic"
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-contain"
+                    className="w-56 h-56 md:w-72 md:h-72 object-contain drop-shadow-xl mb-8 mx-auto"
                   />
+                  <p className="font-display text-3xl md:text-4xl leading-snug mb-6">
+                    <span className="text-mosaic-orange/50">&ldquo;</span>
+                    <span className="mosaic-gradient-text">A mosaic is beautiful</span> because of its
+                    distinct, uneven, individually shaped pieces — not despite them.
+                    <span className="text-mosaic-orange/50">&rdquo;</span>
+                  </p>
+                  <p className="text-mosaic-charcoal/60 text-lg leading-relaxed">
+                    Every piece matters to the whole image. That's how we believe communities should
+                    treat neurodivergent people: not as fragments to be smoothed into sameness, but as
+                    essential, unrepeatable pieces of a larger, more complete picture.
+                  </p>
                 </div>
               </div>
             </div>
